@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>&#xE42;&#xE2D;&#xE4B;&#xE46;&#xE46; &#xE22;&#xE31;&#xE22;&#xE41;&#xE01;&#xE49;&#xE21;&#xE22;&#xE49;&#xE27;&#xE22; &#xE1F;&#xE31;&#xE07;&#xE40;&#xE23;&#xE32;&#xE19;&#xE34;&#xE14;&#xE19;&#xE36;&#xE07;&#xE19;&#xE30; &#x1F496;</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-top: #fff2f6;
+      --bg-bottom: #ffe0ea;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --pink-primary: #ff5c8a;
+      --pink-primary-hover: #f24274;
+      --pink-soft: #ffe3ec;
+      --pink-soft-hover: #ffd1e0;
+      --pink-border: #ffc2d4;
+      --text-main: #4a2535;
+      --text-muted: #84596b;
+      --shadow: 0 20px 50px rgba(226, 78, 128, 0.16), 0 4px 12px rgba(226, 78, 128, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Mali', 'Noto Sans Thai', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(155deg, var(--bg-top) 0%, #ffe9f1 48%, var(--bg-bottom) 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 68px 16px 32px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Floating hearts background */
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-particle {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.35;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.42;
+      }
+      85% {
+        opacity: 0.38;
+      }
+      100% {
+        transform: translateY(-110vh) rotate(24deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Top utility bar */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1.5px solid var(--pink-border);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(226, 78, 128, 0.12);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Main Card */
+    .stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 2px solid #ffffff;
+      border-radius: 32px;
+      padding: 36px 26px 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      position: relative;
+    }
+
+    .card-enter {
+      animation: cardPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #fff0f5;
+      border: 1px solid var(--pink-border);
+      color: #d63d72;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .emoji-hero {
+      font-size: 4.5rem;
+      line-height: 1.1;
+      margin: 6px auto 14px;
+      display: block;
+      width: fit-content;
+      animation: gentleBob 2.4s ease-in-out infinite;
+      user-select: none;
+    }
+
+    .emoji-hero.wiggle {
+      animation: wiggle 0.55s ease;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-12deg) scale(1.08); }
+      40% { transform: rotate(10deg) scale(1.08); }
+      60% { transform: rotate(-8deg) scale(1.05); }
+      80% { transform: rotate(6deg) scale(1.02); }
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.45rem, 5vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      margin: 0 0 24px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      min-height: 2.2em;
+    }
+
+    .partner-highlight {
+      color: #e03a72;
+      font-weight: 700;
+    }
+
+    /* Progress meter */
+    .mood-meter {
+      margin: 0 auto 22px;
+      max-width: 280px;
+    }
+
+    .mood-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .mood-track {
+      height: 10px;
+      background: #ffe3ec;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #ffd1e0;
+    }
+
+    .mood-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, #ff8fab, #ff4d84);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      position: relative;
+      min-height: 118px;
+      justify-content: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-radius: 999px;
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  background 0.2s ease,
+                  box-shadow 0.2s ease,
+                  opacity 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 290px;
+      line-height: 1.3;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b9a 0%, var(--pink-primary) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(255, 92, 138, 0.36);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #ff598d 0%, var(--pink-primary-hover) 100%);
+      box-shadow: 0 10px 26px rgba(255, 92, 138, 0.45);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96) !important;
+    }
+
+    .btn-secondary {
+      background: var(--pink-soft);
+      color: #a64366;
+      border: 1.5px solid var(--pink-border);
+      box-shadow: 0 4px 12px rgba(255, 166, 193, 0.22);
+    }
+
+    .btn-secondary:hover {
+      background: var(--pink-soft-hover);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #d63d72;
+      border: 1.5px solid var(--pink-border);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: #fff5f8;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-row .btn {
+      flex: 1 1 140px;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+    }
+
+    /* Coupon Grid */
+    .coupon-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0 22px;
+      text-align: left;
+    }
+
+    @media (max-width: 390px) {
+      .coupon-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .coupon-card {
+      appearance: none;
+      font-family: inherit;
+      background: #fff7fa;
+      border: 1.8px dashed #f4a4be;
+      border-radius: 18px;
+      padding: 12px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      text-align: left;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      color: var(--text-main);
+    }
+
+    .coupon-card:hover {
+      background: #ffedf3;
+      transform: translateY(-2px);
+    }
+
+    .coupon-card.selected {
+      background: #ffe0ea;
+      border: 1.8px solid #ff5c8a;
+      box-shadow: 0 6px 16px rgba(255, 92, 138, 0.2);
+    }
+
+    .coupon-emoji {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .coupon-text {
+      font-size: 0.85rem;
+      line-height: 1.38;
+      font-weight: 600;
+    }
+
+    .coupon-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .coupon-check {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .coupon-card.selected .coupon-check {
+      opacity: 1;
+    }
+
+    /* Summary Box */
+    .summary-box {
+      background: #fff6f9;
+      border: 1.5px solid var(--pink-border);
+      border-radius: 20px;
+      padding: 16px;
+      margin: 16px 0 20px;
+      text-align: left;
+    }
+
+    .summary-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #d63d72;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .summary-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    .summary-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid #ffe0ea;
+    }
+
+    .love-signoff {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #ffc2d4;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .step-hint {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #b07a8f;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Customize Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 37, 53, 0.36);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 24px 22px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 24px 60px rgba(74, 37, 53, 0.24);
+      animation: cardPop 0.25s ease forwards;
+      text-align: left;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .close-btn {
+      appearance: none;
+      border: none;
+      background: #fff0f5;
+      color: #d63d72;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-main);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1.5px solid #ffd1e0;
+      background: #fff9fb;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--pink-primary);
+      background: #ffffff;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #4a2535;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 60;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(74, 37, 53, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: #b07a8f;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts" aria-hidden="true"></div>
+
+  <div class="top-bar">
+    <button type="button" class="icon-btn" id="openCustomizeBtn" aria-label="&#xE1B;&#xE23;&#xE31;&#xE1A;&#xE41;&#xE15;&#xE48;&#xE07;&#xE02;&#xE49;&#xE2D;&#xE04;&#xE27;&#xE32;&#xE21;">
+      <span>&#x2699;&#xFE0F;</span>
+      <span>&#xE1B;&#xE23;&#xE31;&#xE1A;&#xE41;&#xE15;&#xE48;&#xE07;</span>
+    </button>
+  </div>
+
+  <main class="stage">
+    <!-- STEP 1: Apology Prompt -->
+    <section class="card card-enter" id="stepApology">
+      <div class="badge" id="step1Badge">&#x1F48C; &#xE01;&#xE32;&#xE23;&#xE4C;&#xE14;&#xE07;&#xE49;&#xE2D;&#xE41;&#xE1F;&#xE19;&#xE1E;&#xE34;&#xE40;&#xE28;&#xE29;</div>
+      <div class="emoji-hero" id="mainEmoji" role="img" aria-label="&#xE2D;&#xE34;&#xE42;&#xE21;&#xE08;&#xE34;&#xE2D;&#xE49;&#xE2D;&#xE19;">&#x1F616;</div>
+      <h1 id="mainTitle">&#xE42;&#xE2D;&#xE4B;&#xE46;&#xE46; &#x1F60A; &#xE1F;&#xE31;&#xE07;&#xE40;&#xE23;&#xE32;&#xE19;&#xE34;&#xE14;&#xE19;&#xE36;&#xE07;&#xE19;&#xE30;</h1>
+      <p class="subtitle" id="mainSubtitle">&#xE2A;&#xE31;&#xE0D;&#xE0D;&#xE32;&#xE27;&#xE48;&#xE32;&#xE08;&#xE30;&#xE1E;&#xE39;&#xE14;&#xE14;&#xE35;&#xE46; &#xE44;&#xE21;&#xE48;&#xE14;&#xE37;&#xE49;&#xE2D;&#xE41;&#xE25;&#xE49;&#xE27;&#xE19;&#xE30;</p>
+
+      <div class="mood-meter" aria-label="&#xE23;&#xE30;&#xE14;&#xE31;&#xE1A;&#xE04;&#xE27;&#xE32;&#xE21;&#xE43;&#xE08;&#xE2D;&#xE48;&#xE2D;&#xE19;">
+        <div class="mood-label">
+          <span>&#xE04;&#xE27;&#xE32;&#xE21;&#xE07;&#xE2D;&#xE19;</span>
+          <span id="softnessLabel">&#xE43;&#xE08;&#xE2D;&#xE48;&#xE2D;&#xE19; 20%</span>
+        </div>
+        <div class="mood-track">
+          <div class="mood-fill" id="moodFill"></div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" id="yesBtn">
+          <span>&#xE43;&#xE08;&#xE2D;&#xE48;&#xE2D;&#xE19;&#xE25;&#xE30;&#xE19;&#xE30;</span>
+          <span>&#x1F496;</span>
+        </button>
+        <button type="button" class="btn btn-secondary" id="noBtn">
+          <span id="noBtnText">&#xE22;&#xE31;&#xE07;&#xE44;&#xE21;&#xE48;&#xE2B;&#xE32;&#xE22;&#xE2B;&#xE23;&#xE2D;&#xE01;</span>
+          <span id="noBtnEmoji">&#x1F624;</span>
+        </button>
+      </div>
+
+      <p class="step-hint" id="noHint">&#xE25;&#xE2D;&#xE07;&#xE01;&#xE14;&#xE1B;&#xE38;&#xE48;&#xE21;&#xE14;&#xE39;&#xE19;&#xE30; &#xE40;&#xE23;&#xE32;&#xE08;&#xE30;&#xE07;&#xE49;&#xE2D;&#xE08;&#xE19;&#xE01;&#xE27;&#xE48;&#xE32;&#xE08;&#xE30;&#xE22;&#xE34;&#xE49;&#xE21;&#xE40;&#xE25;&#xE22; &#x1F97A;</p>
+    </section>
+
+    <!-- STEP 2: Pick Make-up Coupons -->
+    <section class="card hidden" id="stepCoupons">
+      <div class="badge">&#x1F389; &#xE40;&#xE22;&#xE49;! &#xE14;&#xE35;&#xE43;&#xE08;&#xE17;&#xE35;&#xE48;&#xE2A;&#xE38;&#xE14;&#xE40;&#xE25;&#xE22;</div>
+      <div class="emoji-hero" role="img" aria-label="&#xE2D;&#xE34;&#xE42;&#xE21;&#xE08;&#xE34;&#xE14;&#xE35;&#xE43;&#xE08;">&#x1F970;</div>
+      <h1>&#xE02;&#xE2D;&#xE1A;&#xE04;&#xE38;&#xE13;&#xE17;&#xE35;&#xE48;&#xE43;&#xE08;&#xE2D;&#xE48;&#xE2D;&#xE19;&#xE19;&#xE30;!</h1>
+      <p class="subtitle" id="couponSubtitle">&#xE40;&#xE25;&#xE37;&#xE2D;&#xE01;&#xE04;&#xE39;&#xE1B;&#xE2D;&#xE07;&#xE07;&#xE49;&#xE2D;&#xE41;&#xE1F;&#xE19;&#xE44;&#xE14;&#xE49;&#xE40;&#xE25;&#xE22; &#xE40;&#xE2D;&#xE32;&#xE44;&#xE1B;&#xE44;&#xE16;&#xE48;&#xE42;&#xE17;&#xE29;&#xE01;&#xE35;&#xE48;&#xE43;&#xE1A;&#xE01;&#xE47;&#xE44;&#xE14;&#xE49; &#x1F49D;</p>
+
+      <div class="coupon-grid" id="couponGrid"></div>
+
+      <button type="button" class="btn btn-primary" id="confirmCouponsBtn">
+        <span>&#xE22;&#xE37;&#xE19;&#xE22;&#xE31;&#xE19;&#xE40;&#xE25;&#xE37;&#xE2D;&#xE01;&#xE04;&#xE39;&#xE1B;&#xE2D;&#xE07;&#xE40;&#xE25;&#xE22;</span>
+        <span id="selectedCountBadge">(1 &#xE43;&#xE1A;)</span>
+      </button>
+      <div style="margin-top: 10px;">
+        <button type="button" class="btn btn-outline" id="backToStep1Btn" style="padding: 9px 20px; font-size: 0.88rem; max-width: 180px;">
+          &#xE01;&#xE25;&#xE31;&#xE1A;&#xE44;&#xE1B;&#xE14;&#xE39;&#xE43;&#xE2B;&#xE21;&#xE48;
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Forgiven & Shareable Summary -->
+    <section class="card hidden" id="stepDone">
+      <div class="badge">&#x1F49E; &#xE04;&#xE37;&#xE19;&#xE14;&#xE35;&#xE01;&#xE31;&#xE19;&#xE41;&#xE25;&#xE49;&#xE27;&#xE19;&#xE30;</div>
+      <div class="emoji-hero" role="img" aria-label="&#xE2D;&#xE34;&#xE42;&#xE21;&#xE08;&#xE34;&#xE01;&#xE2D;&#xE14;&#xE2B;&#xE31;&#xE27;&#xE43;&#xE08;">&#x1F917;</div>
+      <h1 id="doneTitle">&#xE2A;&#xE31;&#xE0D;&#xE0D;&#xE32;&#xE27;&#xE48;&#xE32;&#xE08;&#xE30;&#xE14;&#xE39;&#xE41;&#xE25;&#xE2D;&#xE22;&#xE48;&#xE32;&#xE07;&#xE14;&#xE35;&#xE40;&#xE25;&#xE22;</h1>
+      <p class="subtitle" id="doneSubtitle">&#xE14;&#xE35;&#xE01;&#xE31;&#xE19;&#xE41;&#xE25;&#xE49;&#xE27;&#xE19;&#xE30; &#xE2B;&#xE49;&#xE32;&#xE21;&#xE07;&#xE2D;&#xE19;&#xE2D;&#xE35;&#xE01;&#xE19;&#xE32;&#xE19;&#xE46; &#xE25;&#xE48;&#xE30; &#x1F497;</p>
+
+      <div class="summary-box">
+        <p class="summary-title">&#x1F39F;&#xFE0F; &#xE04;&#xE39;&#xE1B;&#xE2D;&#xE07;&#xE17;&#xE35;&#xE48;&#xE40;&#xE25;&#xE37;&#xE2D;&#xE01;&#xE44;&#xE27;&#xE49;</p>
+        <ul class="summary-list" id="summaryList"></ul>
+        <p class="love-signoff" id="loveSignoff">&#xE23;&#xE31;&#xE01;&#xE19;&#xE30; &#xE08;&#xE32;&#xE01;&#xE04;&#xE19;&#xE17;&#xE35;&#xE48;&#xE2D;&#xE22;&#xE32;&#xE01;&#xE40;&#xE2B;&#xE47;&#xE19;&#xE40;&#xE18;&#xE2D;&#xE22;&#xE34;&#xE49;&#xE21;&#xE17;&#xE35;&#xE48;&#xE2A;&#xE38;&#xE14;&#xE43;&#xE19;&#xE42;&#xE25;&#xE01; &#x2728;</p>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="copyReplyBtn">
+          <span>&#xE04;&#xE31;&#xE14;&#xE25;&#xE2D;&#xE01;&#xE2A;&#xE48;&#xE07;&#xE01;&#xE25;&#xE31;&#xE1A;&#xE43;&#xE2B;&#xE49;&#xE40;&#xE23;&#xE32;</span>
+          <span>&#x1F4CB;</span>
+        </button>
+        <button type="button" class="btn btn-outline" id="restartBtn">
+          <span>&#xE40;&#xE23;&#xE34;&#xE48;&#xE21;&#xE40;&#xE25;&#xE48;&#xE19;&#xE43;&#xE2B;&#xE21;&#xE48;</span>
+          <span>&#x1F504;</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="footer-note">&#xE17;&#xE33;&#xE44;&#xE27;&#xE49;&#xE2A;&#xE33;&#xE2B;&#xE23;&#xE31;&#xE1A;&#xE07;&#xE49;&#xE2D;&#xE04;&#xE19;&#xE1E;&#xE34;&#xE40;&#xE28;&#xE29;&#xE42;&#xE14;&#xE22;&#xE40;&#xE09;&#xE1E;&#xE32;&#xE30; &#x1F495;</div>
+  </main>
+
+  <!-- Customize Modal -->
+  <div class="modal-backdrop hidden" id="customizeModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalHeading">&#x2699;&#xFE0F; &#xE1B;&#xE23;&#xE31;&#xE1A;&#xE41;&#xE15;&#xE48;&#xE07;&#xE01;&#xE32;&#xE23;&#xE4C;&#xE14;&#xE07;&#xE49;&#xE2D;&#xE41;&#xE1F;&#xE19;</h2>
+        <button type="button" class="close-btn" id="closeCustomizeBtn" aria-label="&#xE1B;&#xE34;&#xE14;">&#x2715;</button>
+      </div>
+
+      <div class="field">
+        <label for="inputPartnerName">&#xE0A;&#xE37;&#xE48;&#xE2D;&#xE41;&#xE1F;&#xE19; (&#xE40;&#xE27;&#xE49;&#xE19;&#xE27;&#xE48;&#xE32;&#xE07;&#xE44;&#xE14;&#xE49;)</label>
+        <input type="text" id="inputPartnerName" placeholder="&#xE40;&#xE0A;&#xE48;&#xE19; &#xE17;&#xE35;&#xE48;&#xE23;&#xE31;&#xE01; / &#xE1A;&#xE35;&#xE4B; / &#xE40;&#xE15;&#xE07;" maxlength="30" />
+      </div>
+
+      <div class="field">
+        <label for="inputSenderName">&#xE0A;&#xE37;&#xE48;&#xE2D;&#xE40;&#xE23;&#xE32; (&#xE40;&#xE27;&#xE49;&#xE19;&#xE27;&#xE48;&#xE32;&#xE07;&#xE44;&#xE14;&#xE49;)</label>
+        <input type="text" id="inputSenderName" placeholder="&#xE40;&#xE0A;&#xE48;&#xE19; &#xE40;&#xE04;&#xE49;&#xE32;&#xE40;&#xE2D;&#xE07; / &#xE41;&#xE1F;&#xE19;&#xE40;&#xE18;&#xE2D;" maxlength="30" />
+      </div>
+
+      <div class="field">
+        <label for="inputCustomMsg">&#xE02;&#xE49;&#xE2D;&#xE04;&#xE27;&#xE32;&#xE21;&#xE07;&#xE49;&#xE2D;&#xE2B;&#xE19;&#xE49;&#xE32;&#xE41;&#xE23;&#xE01;</label>
+        <textarea id="inputCustomMsg" placeholder="&#xE2A;&#xE31;&#xE0D;&#xE0D;&#xE32;&#xE27;&#xE48;&#xE32;&#xE08;&#xE30;&#xE1E;&#xE39;&#xE14;&#xE14;&#xE35;&#xE46; &#xE44;&#xE21;&#xE48;&#xE14;&#xE37;&#xE49;&#xE2D;&#xE41;&#xE25;&#xE49;&#xE27;&#xE19;&#xE30;" maxlength="120"></textarea>
+      </div>
+
+      <div class="btn-row" style="margin-top: 16px;">
+        <button type="button" class="btn btn-primary" id="saveCustomizeBtn">&#xE1A;&#xE31;&#xE19;&#xE17;&#xE36;&#xE01;&#xE01;&#xE32;&#xE23;&#xE1B;&#xE23;&#xE31;&#xE1A;&#xE41;&#xE15;&#xE48;&#xE07;</button>
+        <button type="button" class="btn btn-outline" id="resetCustomizeBtn">&#xE23;&#xE35;&#xE40;&#xE0B;&#xE47;&#xE15;&#xE04;&#xE48;&#xE32;&#xE40;&#xE23;&#xE34;&#xE48;&#xE21;&#xE15;&#xE49;&#xE19;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'thai_apology_card_settings_v2';
+
+      const defaultSettings = {
+        partnerName: '\u0E22\u0E31\u0E22\u0E41\u0E01\u0E49\u0E21\u0E22\u0E49\u0E27\u0E22',
+        senderName: '\u0E40\u0E04\u0E49\u0E32\u0E40\u0E2D\u0E07',
+        customMsg: '\u0E2A\u0E31\u0E0D\u0E0D\u0E32\u0E27\u0E48\u0E32\u0E08\u0E30\u0E1E\u0E39\u0E14\u0E14\u0E35\u0E46 \u0E44\u0E21\u0E48\u0E14\u0E37\u0E49\u0E2D\u0E41\u0E25\u0E49\u0E27\u0E19\u0E30'
+      };
+
+      const noResponses = [
+        { emoji: '\uD83E\uDD7A', text: '\u0E41\u0E19\u0E48\u0E43\u0E08\u0E2B\u0E23\u0E2D?', sub: '\u0E40\u0E04\u0E49\u0E32\u0E02\u0E2D\u0E42\u0E17\u0E29\u0E08\u0E23\u0E34\u0E07\u0E46 \u0E19\u0E30 \u0E43\u0E2B\u0E49\u0E42\u0E2D\u0E01\u0E32\u0E2A\u0E1F\u0E31\u0E07\u0E19\u0E34\u0E14\u0E19\u0E36\u0E07\u0E19\u0E49\u0E32', btnEmoji: '\uD83D\uDE22', softness: 32 },
+        { emoji: '\uD83D\uDE2D', text: '\u0E43\u0E08\u0E2D\u0E48\u0E2D\u0E19\u0E19\u0E34\u0E14\u0E19\u0E36\u0E07\u0E44\u0E14\u0E49\u0E21\u0E31\u0E49\u0E22', sub: '\u0E40\u0E2B\u0E47\u0E19\u0E40\u0E18\u0E2D\u0E07\u0E2D\u0E19\u0E41\u0E25\u0E49\u0E27\u0E40\u0E04\u0E49\u0E32\u0E43\u0E08\u0E44\u0E21\u0E48\u0E14\u0E35\u0E40\u0E25\u0E22\u0E19\u0E30', btnEmoji: '\uD83D\uDC94', softness: 46 },
+        { emoji: '\uD83D\uDC36', text: '\u0E02\u0E2D\u0E42\u0E17\u0E29\u0E19\u0E49\u0E32\u0E32\u0E32', sub: '\u0E15\u0E48\u0E2D\u0E44\u0E1B\u0E08\u0E30\u0E43\u0E08\u0E40\u0E22\u0E47\u0E19\u0E41\u0E25\u0E30\u0E1F\u0E31\u0E07\u0E40\u0E18\u0E2D\u0E43\u0E2B\u0E49\u0E21\u0E32\u0E01\u0E02\u0E36\u0E49\u0E19\u0E2A\u0E31\u0E0D\u0E0D\u0E32!', btnEmoji: '\uD83D\uDE48', softness: 58 },
+        { emoji: '\uD83E\uDDCB', text: '\u0E40\u0E25\u0E35\u0E49\u0E22\u0E07\u0E0A\u0E32\u0E19\u0E21\u0E40\u0E25\u0E22!', sub: '\u0E41\u0E16\u0E21\u0E02\u0E19\u0E21\u0E2D\u0E23\u0E48\u0E2D\u0E22\u0E46 \u0E17\u0E35\u0E48\u0E40\u0E18\u0E2D\u0E0A\u0E2D\u0E1A\u0E14\u0E49\u0E27\u0E22 \u0E14\u0E35\u0E01\u0E31\u0E19\u0E19\u0E30', btnEmoji: '\uD83E\uDD2D', softness: 72 },
+        { emoji: '\uD83E\uDEC2', text: '\u0E02\u0E2D\u0E01\u0E2D\u0E14\u0E2B\u0E19\u0E48\u0E2D\u0E22\u0E44\u0E14\u0E49\u0E21\u0E31\u0E49\u0E22', sub: '\u0E01\u0E2D\u0E14\u0E41\u0E19\u0E48\u0E19\u0E46 \u0E2B\u0E32\u0E22\u0E07\u0E2D\u0E19\u0E19\u0E49\u0E32\u0E32\u0E32 \u0E19\u0E30\u0E19\u0E30\u0E19\u0E30', btnEmoji: '\uD83E\uDD79', softness: 86 },
+        { emoji: '\uD83D\uDC96', text: '\u0E1B\u0E38\u0E48\u0E21\u0E19\u0E35\u0E49\u0E43\u0E01\u0E25\u0E49\u0E2B\u0E32\u0E22\u0E41\u0E25\u0E49\u0E27', sub: '\u0E01\u0E14\u0E2D\u0E35\u0E01\u0E17\u0E35\u0E40\u0E04\u0E49\u0E32\u0E08\u0E30\u0E1E\u0E32\u0E44\u0E1B\u0E01\u0E34\u0E19\u0E02\u0E2D\u0E07\u0E2D\u0E23\u0E48\u0E2D\u0E22\u0E40\u0E25\u0E22!', btnEmoji: '\uD83E\uDEE3', softness: 95 }
+      ];
+
+      const coupons = [
+        { id: 'boba', emoji: '\uD83E\uDDCB', title: '\u0E0A\u0E32\u0E19\u0E21\u0E44\u0E02\u0E48\u0E21\u0E38\u0E01 / \u0E02\u0E2D\u0E07\u0E2B\u0E27\u0E32\u0E19', sub: '1 \u0E41\u0E01\u0E49\u0E27\u0E15\u0E32\u0E21\u0E43\u0E08\u0E40\u0E18\u0E2D\u0E40\u0E25\u0E22' },
+        { id: 'dinner', emoji: '\uD83C\uDF5C', title: '\u0E21\u0E37\u0E49\u0E2D\u0E2D\u0E23\u0E48\u0E2D\u0E22\u0E17\u0E35\u0E48\u0E40\u0E18\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E01', sub: '\u0E40\u0E04\u0E49\u0E32\u0E1E\u0E32\u0E44\u0E1B\u0E40\u0E25\u0E35\u0E49\u0E22\u0E07\u0E40\u0E2D\u0E07!' },
+        { id: 'massage', emoji: '\uD83D\uDC86', title: '\u0E19\u0E27\u0E14\u0E44\u0E2B\u0E25\u0E48\u0E43\u0E2B\u0E49 30 \u0E19\u0E32\u0E17\u0E35', sub: '\u0E1A\u0E23\u0E34\u0E01\u0E32\u0E23\u0E23\u0E30\u0E14\u0E31\u0E1A\u0E27\u0E35\u0E44\u0E2D\u0E1E\u0E35' },
+        { id: 'movie', emoji: '\uD83C\uDFAC', title: '\u0E14\u0E39\u0E2B\u0E19\u0E31\u0E07\u0E14\u0E49\u0E27\u0E22\u0E01\u0E31\u0E19', sub: '\u0E43\u0E2B\u0E49\u0E40\u0E18\u0E2D\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E40\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E40\u0E25\u0E22' },
+        { id: 'agree', emoji: '\uD83E\uDD0D', title: '\u0E2B\u0E49\u0E32\u0E21\u0E40\u0E16\u0E35\u0E22\u0E07 1 \u0E27\u0E31\u0E19\u0E40\u0E15\u0E47\u0E21', sub: '\u0E40\u0E18\u0E2D\u0E16\u0E39\u0E01\u0E17\u0E38\u0E01\u0E40\u0E23\u0E37\u0E48\u0E2D\u0E07!' },
+        { id: 'hug', emoji: '\uD83E\uDEC2', title: '\u0E01\u0E2D\u0E14\u0E41\u0E19\u0E48\u0E19\u0E46 \u0E41\u0E1A\u0E1A\u0E44\u0E21\u0E48\u0E2D\u0E31\u0E49\u0E19', sub: '\u0E43\u0E0A\u0E49\u0E44\u0E14\u0E49\u0E15\u0E25\u0E2D\u0E14\u0E40\u0E27\u0E25\u0E32' }
+      ];
+
+      let settings = loadSettings();
+      let noClickCount = 0;
+      let selectedCouponIds = new Set(['boba', 'hug']);
+      let toastTimer = null;
+
+      // DOM refs
+      const floatingHearts = document.getElementById('floatingHearts');
+      const stepApology = document.getElementById('stepApology');
+      const stepCoupons = document.getElementById('stepCoupons');
+      const stepDone = document.getElementById('stepDone');
+
+      const step1Badge = document.getElementById('step1Badge');
+      const mainEmoji = document.getElementById('mainEmoji');
+      const mainTitle = document.getElementById('mainTitle');
+      const mainSubtitle = document.getElementById('mainSubtitle');
+      const softnessLabel = document.getElementById('softnessLabel');
+      const moodFill = document.getElementById('moodFill');
+      const noHint = document.getElementById('noHint');
+
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const noBtnText = document.getElementById('noBtnText');
+      const noBtnEmoji = document.getElementById('noBtnEmoji');
+
+      const couponGrid = document.getElementById('couponGrid');
+      const couponSubtitle = document.getElementById('couponSubtitle');
+      const confirmCouponsBtn = document.getElementById('confirmCouponsBtn');
+      const selectedCountBadge = document.getElementById('selectedCountBadge');
+      const backToStep1Btn = document.getElementById('backToStep1Btn');
+
+      const doneTitle = document.getElementById('doneTitle');
+      const doneSubtitle = document.getElementById('doneSubtitle');
+      const summaryList = document.getElementById('summaryList');
+      const loveSignoff = document.getElementById('loveSignoff');
+      const copyReplyBtn = document.getElementById('copyReplyBtn');
+      const restartBtn = document.getElementById('restartBtn');
+
+      const openCustomizeBtn = document.getElementById('openCustomizeBtn');
+      const customizeModal = document.getElementById('customizeModal');
+      const closeCustomizeBtn = document.getElementById('closeCustomizeBtn');
+      const inputPartnerName = document.getElementById('inputPartnerName');
+      const inputSenderName = document.getElementById('inputSenderName');
+      const inputCustomMsg = document.getElementById('inputCustomMsg');
+      const saveCustomizeBtn = document.getElementById('saveCustomizeBtn');
+      const resetCustomizeBtn = document.getElementById('resetCustomizeBtn');
+      const toastEl = document.getElementById('toast');
+
+      function loadSettings() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              partnerName: typeof parsed.partnerName === 'string' ? parsed.partnerName : '',
+              senderName: typeof parsed.senderName === 'string' ? parsed.senderName : '',
+              customMsg: typeof parsed.customMsg === 'string' && parsed.customMsg.trim()
+                ? parsed.customMsg
+                : defaultSettings.customMsg
+            };
+          }
+        } catch (err) {
+          // Ignore storage errors
+        }
+        return { ...defaultSettings };
+      }
+
+      function saveSettings() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+        } catch (err) {
+          // Ignore storage errors
+        }
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2400);
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function spawnFloatingHearts() {
+        const glyphs = ['\uD83D\uDC97', '\uD83D\uDC95', '\uD83D\uDC96', '\uD83E\uDE77', '\uD83E\uDD0D', '\u2728'];
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement('span');
+          el.className = 'heart-particle';
+          el.textContent = glyphs[i % glyphs.length];
+          el.style.left = (Math.random() * 96 + 2) + '%';
+          el.style.fontSize = (Math.random() * 14 + 14) + 'px';
+          el.style.animationDuration = (Math.random() * 8 + 8) + 's';
+          el.style.animationDelay = (-Math.random() * 12) + 's';
+          floatingHearts.appendChild(el);
+        }
+      }
+
+      function fireConfettiBurst() {
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 75,
+            spread: 75,
+            origin: { y: 0.62 },
+            colors: ['#ff5c8a', '#ff8fab', '#ffc2d4', '#ffd166', '#ffffff']
+          });
+        }
+      }
+
+      function applySettingsToText() {
+        const partner = settings.partnerName.trim();
+        const sender = settings.senderName.trim();
+
+        if (partner) {
+          step1Badge.textContent = '\uD83D\uDC8C \u0E01\u0E32\u0E23\u0E4C\u0E14\u0E07\u0E49\u0E2D ' + partner + ' \u0E42\u0E14\u0E22\u0E40\u0E09\u0E1E\u0E32\u0E30';
+          mainTitle.innerHTML = '\u0E42\u0E2D\u0E4B\u0E46\u0E46 <span class="partner-highlight">' + escapeHtml(partner) + '</span> \u0E1F\u0E31\u0E07\u0E40\u0E23\u0E32\u0E19\u0E34\u0E14\u0E19\u0E36\u0E07\u0E19\u0E30';
+          couponSubtitle.textContent = '\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E04\u0E39\u0E1B\u0E2D\u0E07\u0E07\u0E49\u0E2D ' + partner + ' \u0E44\u0E14\u0E49\u0E40\u0E25\u0E22 \u0E40\u0E2D\u0E32\u0E44\u0E1B\u0E44\u0E16\u0E48\u0E42\u0E17\u0E29\u0E01\u0E35\u0E48\u0E43\u0E1A\u0E01\u0E47\u0E44\u0E14\u0E49 \uD83D\uDC9D';
+          doneTitle.textContent = '\u0E02\u0E2D\u0E1A\u0E04\u0E38\u0E13\u0E17\u0E35\u0E48\u0E43\u0E08\u0E2D\u0E48\u0E2D\u0E19\u0E19\u0E30 ' + partner + '!';
+        } else {
+          step1Badge.textContent = '\uD83D\uDC8C \u0E01\u0E32\u0E23\u0E4C\u0E14\u0E07\u0E49\u0E2D\u0E41\u0E1F\u0E19\u0E1E\u0E34\u0E40\u0E28\u0E29';
+          mainTitle.textContent = '\u0E42\u0E2D\u0E4B\u0E46\u0E46 \uD83D\uDE0A \u0E1F\u0E31\u0E07\u0E40\u0E23\u0E32\u0E19\u0E34\u0E14\u0E19\u0E36\u0E07\u0E19\u0E30';
+          couponSubtitle.textContent = '\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E04\u0E39\u0E1B\u0E2D\u0E07\u0E07\u0E49\u0E2D\u0E41\u0E1F\u0E19\u0E44\u0E14\u0E49\u0E40\u0E25\u0E22 \u0E40\u0E2D\u0E32\u0E44\u0E1B\u0E44\u0E16\u0E48\u0E42\u0E17\u0E29\u0E01\u0E35\u0E48\u0E43\u0E1A\u0E01\u0E47\u0E44\u0E14\u0E49 \uD83D\uDC9D';
+          doneTitle.textContent = '\u0E2A\u0E31\u0E0D\u0E0D\u0E32\u0E27\u0E48\u0E32\u0E08\u0E30\u0E14\u0E39\u0E41\u0E25\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E14\u0E35\u0E40\u0E25\u0E22';
+        }
+
+        if (noClickCount === 0) {
+          mainSubtitle.textContent = settings.customMsg || defaultSettings.customMsg;
+        }
+
+        if (sender) {
+          loveSignoff.textContent = '\u0E23\u0E31\u0E01\u0E19\u0E30 \u0E08\u0E32\u0E01 ' + sender + ' \u0E17\u0E35\u0E48\u0E2D\u0E22\u0E32\u0E01\u0E40\u0E2B\u0E47\u0E19\u0E40\u0E18\u0E2D\u0E22\u0E34\u0E49\u0E21\u0E17\u0E35\u0E48\u0E2A\u0E38\u0E14\u0E43\u0E19\u0E42\u0E25\u0E01 \u2728';
+        } else {
+          loveSignoff.textContent = '\u0E23\u0E31\u0E01\u0E19\u0E30 \u0E08\u0E32\u0E01\u0E04\u0E19\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E32\u0E01\u0E40\u0E2B\u0E47\u0E19\u0E40\u0E18\u0E2D\u0E22\u0E34\u0E49\u0E21\u0E17\u0E35\u0E48\u0E2A\u0E38\u0E14\u0E43\u0E19\u0E42\u0E25\u0E01 \u2728';
+        }
+      }
+
+      function showStep(target) {
+        [stepApology, stepCoupons, stepDone].forEach((sec) => {
+          sec.classList.add('hidden');
+          sec.classList.remove('card-enter');
+        });
+        target.classList.remove('hidden');
+        // Force reflow for pop animation
+        void target.offsetWidth;
+        target.classList.add('card-enter');
+      }
+
+      function renderCoupons() {
+        couponGrid.innerHTML = coupons.map((c) => {
+          const isSelected = selectedCouponIds.has(c.id);
+          return `
+            <button type="button" class="coupon-card ${isSelected ? 'selected' : ''}" data-id="${c.id}" aria-pressed="${isSelected}">
+              <span class="coupon-check" aria-hidden="true">\u2705</span>
+              <span class="coupon-emoji" aria-hidden="true">${c.emoji}</span>
+              <span class="coupon-text">
+                ${escapeHtml(c.title)}
+                <span class="coupon-sub">${escapeHtml(c.sub)}</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        couponGrid.querySelectorAll('.coupon-card').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            if (selectedCouponIds.has(id)) {
+              if (selectedCouponIds.size === 1) {
+                showToast('\u0E40\u0E25\u0E37\u0E2D\u0E01\u0E44\u0E27\u0E49\u0E44\u0E14\u0E49\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E19\u0E49\u0E2D\u0E22 1 \u0E43\u0E1A\u0E19\u0E30 \uD83E\uDD7A');
+                return;
+              }
+              selectedCouponIds.delete(id);
+            } else {
+              selectedCouponIds.add(id);
+            }
+            renderCoupons();
+            updateCouponCount();
+          });
+        });
+
+        updateCouponCount();
+      }
+
+      function updateCouponCount() {
+        const count = selectedCouponIds.size;
+        selectedCountBadge.textContent = '(' + count + ' \u0E43\u0E1A)';
+      }
+
+      function renderSummary() {
+        const chosen = coupons.filter((c) => selectedCouponIds.has(c.id));
+        summaryList.innerHTML = chosen.map((c) => `
+          <li>
+            <span aria-hidden="true">${c.emoji}</span>
+            <span><strong>${escapeHtml(c.title)}</strong> \u2014 ${escapeHtml(c.sub)}</span>
+          </li>
+        `).join('');
+
+        const partner = settings.partnerName.trim();
+        doneSubtitle.textContent = partner
+          ? '\u0E14\u0E35\u0E01\u0E31\u0E19\u0E41\u0E25\u0E49\u0E27\u0E19\u0E30 ' + partner + ' \u0E2B\u0E49\u0E32\u0E21\u0E07\u0E2D\u0E19\u0E2D\u0E35\u0E01\u0E19\u0E32\u0E19\u0E46 \u0E25\u0E48\u0E30 \uD83D\uDC97'
+          : '\u0E14\u0E35\u0E01\u0E31\u0E19\u0E41\u0E25\u0E49\u0E27\u0E19\u0E30 \u0E2B\u0E49\u0E32\u0E21\u0E07\u0E2D\u0E19\u0E2D\u0E35\u0E01\u0E19\u0E32\u0E19\u0E46 \u0E25\u0E48\u0E30 \uD83D\uDC97';
+      }
+
+      function copySummaryText() {
+        const partner = settings.partnerName.trim();
+        const chosen = coupons.filter((c) => selectedCouponIds.has(c.id));
+        const listLines = chosen.map((c) => '- ' + c.emoji + ' ' + c.title).join('\n');
+        const message = (partner ? partner + ' ' : '') +
+          '\u0E43\u0E08\u0E2D\u0E48\u0E2D\u0E19\u0E2B\u0E32\u0E22\u0E07\u0E2D\u0E19\u0E41\u0E25\u0E49\u0E27\u0E19\u0E30 \uD83D\uDC96\n\u0E02\u0E2D\u0E43\u0E0A\u0E49\u0E04\u0E39\u0E1B\u0E2D\u0E07\u0E07\u0E49\u0E2D\u0E41\u0E1F\u0E19\u0E15\u0E32\u0E21\u0E19\u0E35\u0E49\u0E40\u0E25\u0E22:\n' + listLines;
+
+        const fallbackCopy = () => {
+          const textarea = document.createElement('textarea');
+          textarea.value = message;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            showToast('\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27! \u0E40\u0E2D\u0E32\u0E44\u0E1B\u0E2A\u0E48\u0E07\u0E41\u0E0A\u0E17\u0E44\u0E14\u0E49\u0E40\u0E25\u0E22 \uD83D\uDC8C');
+          } catch (e) {
+            showToast('\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E44\u0E21\u0E48\u0E2A\u0E33\u0E40\u0E23\u0E47\u0E08 \u0E25\u0E2D\u0E07\u0E41\u0E04\u0E1B\u0E2B\u0E19\u0E49\u0E32\u0E08\u0E2D\u0E2A\u0E48\u0E07\u0E41\u0E17\u0E19\u0E19\u0E30');
+          }
+          document.body.removeChild(textarea);
+        };
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(message)
+            .then(() => showToast('\u0E04\u0E31\u0E14\u0E25\u0E2D\u0E01\u0E41\u0E25\u0E49\u0E27! \u0E40\u0E2D\u0E32\u0E44\u0E1B\u0E2A\u0E48\u0E07\u0E41\u0E0A\u0E17\u0E44\u0E14\u0E49\u0E40\u0E25\u0E22 \uD83D\uDC8C'))
+            .catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      function resetFlow() {
+        noClickCount = 0;
+        mainEmoji.textContent = '\uD83D\uDE16';
+        yesBtn.style.transform = 'scale(1)';
+        noBtn.style.transform = 'scale(1)';
+        noBtnText.textContent = '\u0E22\u0E31\u0E07\u0E44\u0E21\u0E48\u0E2B\u0E32\u0E22\u0E2B\u0E23\u0E2D\u0E01';
+        noBtnEmoji.textContent = '\uD83D\uDE24';
+        softnessLabel.textContent = '\u0E43\u0E08\u0E2D\u0E48\u0E2D\u0E19 20%';
+        moodFill.style.width = '20%';
+        noHint.textContent = '\u0E25\u0E2D\u0E07\u0E01\u0E14\u0E1B\u0E38\u0E48\u0E21\u0E14\u0E39\u0E19\u0E30 \u0E40\u0E23\u0E32\u0E08\u0E30\u0E07\u0E49\u0E2D\u0E08\u0E19\u0E01\u0E27\u0E48\u0E32\u0E08\u0E30\u0E22\u0E34\u0E49\u0E21\u0E40\u0E25\u0E22 \uD83E\uDD7A';
+        applySettingsToText();
+        showStep(stepApology);
+      }
+
+      // Event Listeners
+      noBtn.addEventListener('click', () => {
+        const idx = Math.min(noClickCount, noResponses.length - 1);
+        const resp = noResponses[idx];
+        noClickCount += 1;
+
+        mainEmoji.textContent = resp.emoji;
+        mainEmoji.classList.remove('wiggle');
+        void mainEmoji.offsetWidth;
+        mainEmoji.classList.add('wiggle');
+
+        mainSubtitle.textContent = resp.sub;
+        noBtnText.textContent = resp.text;
+        noBtnEmoji.textContent = resp.btnEmoji;
+        softnessLabel.textContent = '\u0E43\u0E08\u0E2D\u0E48\u0E2D\u0E19 ' + resp.softness + '%';
+        moodFill.style.width = resp.softness + '%';
+
+        const yesScale = Math.min(1 + noClickCount * 0.06, 1.24);
+        const noScale = Math.max(1 - noClickCount * 0.04, 0.82);
+        yesBtn.style.transform = 'scale(' + yesScale.toFixed(2) + ')';
+        noBtn.style.transform = 'scale(' + noScale.toFixed(2) + ')';
+
+        if (noClickCount >= 3) {
+          noHint.textContent = '\u0E1B\u0E38\u0E48\u0E21 "\u0E43\u0E08\u0E2D\u0E48\u0E2D\u0E19\u0E25\u0E30\u0E19\u0E30" \u0E40\u0E23\u0E34\u0E48\u0E21\u0E43\u0E2B\u0E0D\u0E48\u0E02\u0E36\u0E49\u0E19\u0E41\u0E25\u0E49\u0E27\u0E19\u0E30 \u0E01\u0E14\u0E40\u0E25\u0E22\u0E22\u0E22 \uD83D\uDC97';
+        }
+      });
+
+      yesBtn.addEventListener('click', () => {
+        fireConfettiBurst();
+        showStep(stepCoupons);
+      });
+
+      confirmCouponsBtn.addEventListener('click', () => {
+        renderSummary();
+        fireConfettiBurst();
+        showStep(stepDone);
+      });
+
+      backToStep1Btn.addEventListener('click', () => {
+        showStep(stepApology);
+      });
+
+      copyReplyBtn.addEventListener('click', copySummaryText);
+
+      restartBtn.addEventListener('click', resetFlow);
+
+      openCustomizeBtn.addEventListener('click', () => {
+        inputPartnerName.value = settings.partnerName;
+        inputSenderName.value = settings.senderName;
+        inputCustomMsg.value = settings.customMsg;
+        customizeModal.classList.remove('hidden');
+      });
+
+      closeCustomizeBtn.addEventListener('click', () => {
+        customizeModal.classList.add('hidden');
+      });
+
+      customizeModal.addEventListener('click', (e) => {
+        if (e.target === customizeModal) {
+          customizeModal.classList.add('hidden');
+        }
+      });
+
+      saveCustomizeBtn.addEventListener('click', () => {
+        settings.partnerName = inputPartnerName.value.trim();
+        settings.senderName = inputSenderName.value.trim();
+        settings.customMsg = inputCustomMsg.value.trim() || defaultSettings.customMsg;
+        saveSettings();
+        applySettingsToText();
+        customizeModal.classList.add('hidden');
+        showToast('\u0E1A\u0E31\u0E19\u0E17\u0E36\u0E01\u0E01\u0E32\u0E23\u0E1B\u0E23\u0E31\u0E1A\u0E41\u0E15\u0E48\u0E07\u0E40\u0E23\u0E35\u0E22\u0E1A\u0E23\u0E49\u0E2D\u0E22 \uD83D\uDC95');
+      });
+
+      resetCustomizeBtn.addEventListener('click', () => {
+        settings = { ...defaultSettings };
+        inputPartnerName.value = '';
+        inputSenderName.value = '';
+        inputCustomMsg.value = defaultSettings.customMsg;
+        saveSettings();
+        applySettingsToText();
+        showToast('\u0E23\u0E35\u0E40\u0E0B\u0E47\u0E15\u0E40\u0E1B\u0E47\u0E19\u0E04\u0E48\u0E32\u0E40\u0E23\u0E34\u0E48\u0E21\u0E15\u0E49\u0E19\u0E41\u0E25\u0E49\u0E27');
+      });
+
+      // Init
+      spawnFloatingHearts();
+      applySettingsToText();
+      renderCoupons();
+    })();
+  </script>
+</body>
+</html>
